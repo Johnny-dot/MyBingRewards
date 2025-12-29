@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "My Bing Rewards Pro",
+  "version": "1.0",
+  "description": "自制必应积分助手 - 支持PC/移动端自动切换",
+  "icons": {
+    "16": "icon.png",
+    "32": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "permissions": [
+    "storage",
+    "declarativeNetRequest",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://*.bing.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png" 
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.bing.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [{
+      "id": "mobile_ua_rules",
+      "enabled": false,
+      "path": "rules.json"
+    }]
+  }
+}
